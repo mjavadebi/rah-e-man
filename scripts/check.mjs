@@ -39,7 +39,7 @@ for (const file of ['index.html', 'map.html', 'place.html', 'help.html', 'univer
     if (!/^(https?:|data:)/.test(path)) await access(new URL(`../${path}`, import.meta.url));
   }
 }
-for (const path of ['assets/rah-man-logo.jpg','assets/campus-lines.png','assets/book-lines.svg','assets/map-lines.svg']) {
+for (const path of ['assets/rah-man-logo.jpg','assets/banner-university.webp','assets/banner-about.webp','assets/banner-map.webp']) {
   await access(new URL(`../${path}`, import.meta.url));
 }
 console.log(`Passed: ${db.places.length} unique destinations, room/floor assignments, empty content, numeral normalization, local pages and assets.`);
