@@ -43,15 +43,44 @@
     <section class="destination-card" id="destinationCard" aria-label="مقصد انتخاب‌شده" hidden></section>
   </main>`;
   const titles = { help: 'راهنمای استفاده از سایت', university: 'راهنمای دانشگاه', about: 'دربارهٔ راه من', phase: 'فازهای دانشگاه' };
-  const emptyPage = () => {
+  const detailPage = () => {
     const place = page === 'place' ? db.get(params.get('id')) : null;
     const title = page === 'place' ? (place?.name || 'مکان پیدا نشد') : titles[page];
     document.title = `${title} | راه من`;
     const back = page === 'place' ? `map.html${place ? '?place=' + encodeURIComponent(place.id) : ''}` : 'index.html';
-    return `<main id="main" class="detail-main"><a class="back-link" href="${back}">${icon('back')}<span>${page === 'place' ? 'برگشت به نقشه' : 'برگشت به خانه'}</span></a><div class="page-heading"><h1>${escape(title)}</h1>${place && db.location(place) ? `<p>${escape(db.location(place))}</p>` : ''}</div>${page === 'place' && !place ? '<p>این مکان در فهرست موجود نیست.</p>' : '<section class="empty-content" aria-label="توضیحات"></section>'}</main>`;
+    let content = '<section class="empty-content" aria-label="توضیحات"></section>';
+    if (page === 'about') content = document.getElementById('about-content').innerHTML;
+    if (page === 'place' && !place) content = '<p>این مکان در فهرست موجود نیست.</p>';
+    return `<main id="main" class="detail-main"><a class="back-link" href="${back}">${icon('back')}<span>${page === 'place' ? 'برگشت به نقشه' : 'برگشت به خانه'}</span></a><div class="page-heading"><h1>${escape(title)}</h1>${place && db.location(place) ? `<p>${escape(db.location(place))}</p>` : ''}</div>${content}</main>`;
   };
   document.body.classList.add(page === 'home' ? 'is-home' : 'is-inner');
-  document.getElementById('app').innerHTML = `<svg class="svg-defs" aria-hidden="true"><defs><filter id="logoInk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.25" intercept="-.25"/><feFuncG type="linear" slope=".80392" intercept=".19608"/><feFuncB type="linear" slope=".41667" intercept=".58333"/></feComponentTransfer></filter></defs></svg><a class="skip-link" href="#main">رفتن به محتوای اصلی</a><div class="app-shell">${header}${page === 'home' ? home() : page === 'map' ? map() : emptyPage()}${nav}</div>`;
+  document.getElementById('app').innerHTML = `<svg class="svg-defs" aria-hidden="true"><defs><filter id="logoInk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.25" intercept="-.25"/><feFuncG type="linear" slope=".80392" intercept=".19608"/><feFuncB type="linear" slope=".41667" intercept=".58333"/></feComponentTransfer></filter></defs></svg><a class="skip-link" href="#main">رفتن به محتوای اصلی</a><div class="app-shell">${header}${page === 'home' ? home() : page === 'map' ? map() : detailPage()}${nav}</div>`;
+  if (page === 'about') {
+    const tabs = [...document.querySelectorAll('.about-tabs [role="tab"]')];
+    function selectTab(selected) {
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', event => {
+        const next = {
+          ArrowLeft: (index + 1) % tabs.length,
+          ArrowRight: (index + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        selectTab(tabs[next]);
+        tabs[next].focus();
+      });
+    });
+  }
   // Fixed navigation withdraws only near the home footer, and returns on upward scroll.
   if (page === 'home') {
     const footer = document.getElementById('siteFooter');

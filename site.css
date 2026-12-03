@@ -37,3 +37,33 @@
 @media(min-width:461px){.app-shell{box-shadow:0 0 0 1px #e0e7ee}.hero h1{font-size:66px}}
 @media(max-width:350px){:root{--rail:6px}.hero{padding-inline:13px}.hero h1{font-size:46px}.hero-subtitle{font-size:18px}.home-banners{padding-inline:8px}.banner-copy{width:46%}.banner p{font-size:14px}.banner .button{font-size:13px;padding-inline:6px;gap:3px}.banner .button .icon{width:15px}.map-main,.detail-main{padding-inline:12px}.page-heading h1{font-size:25px}.fit-control{font-size:13px;padding-inline:7px}.map-control{min-width:38px}.search-input-wrap{padding-inline:8px;gap:5px}.search-input-wrap input{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.about-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.about-tabs button {
+  min-height: 48px;
+  padding: 8px 4px;
+  color: var(--ink);
+  font-weight: 550;
+  border-bottom: 3px solid transparent;
+}
+.about-tabs [aria-selected="true"] {
+  color: var(--blue);
+  font-weight: 800;
+  border-color: var(--blue);
+}
+.about-panel { padding: 24px 2px; line-height: 1.95; }
+.about-panel h2 { margin: 0 0 18px; font-size: 1.35rem; line-height: 1.6; }
+.about-panel h3 { margin: 22px 0 6px; font-size: 1.1rem; }
+.about-panel p { margin: 0 0 16px; color: var(--ink); }
+.about-panel blockquote {
+  margin: 0 0 18px;
+  padding-inline-start: 12px;
+  border-inline-start: 4px solid var(--yellow);
+  font-weight: 650;
+  font-size: 1.1rem;
+}
