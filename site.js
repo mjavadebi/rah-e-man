@@ -34,7 +34,7 @@
       ${banner('map', 'کجا می‌خوای بری؟', 'مقصدت رو روی نقشه پیدا کن', 'باز کردن نقشه', 'map.html')}
       ${banner('about', 'دربارهٔ راه من', 'راهنمای استفاده و داستان ساخت', 'آشنایی با راه من', 'about.html')}
     </div>
-  </main><footer class="site-footer" id="siteFooter"><strong>راه من</strong><p>راهنمای دانشگاه ملی مهارت شریعتی تهران</p><p>آدرس: خانی آباد نو</p><p>طراح سایت: فاطیما فیض آبادی</p><a class="site-address" href="https://mjavadebi.github.io/rah-e-man/" dir="ltr">mjavadebi.github.io/rah-e-man</a><div class="footer-rule" aria-hidden="true"></div></footer>`;
+  </main><footer class="site-footer" id="siteFooter"><strong>راه من</strong><p>راهنمای دانشگاه ملی مهارت شریعتی تهران</p><p>آدرس: خانی آباد نو</p><p>طراح سایت: فاطیما فیض آبادی</p><div class="footer-rule" aria-hidden="true"></div></footer>`;
   const map = () => `<main id="main" class="map-main"><div class="page-heading"><h1>مقصدت رو پیدا کن</h1><p>روی نقشه انتخاب کن یا نام و شمارهٔ مکان رو جست‌وجو کن.</p></div>
     <section class="map-area" aria-label="نقشهٔ دانشگاه"><div class="map-toolbar"><button type="button" id="zoomIn" class="map-control" aria-label="بزرگ‌نمایی">${icon('plus')}</button><button type="button" id="zoomOut" class="map-control" aria-label="کوچک‌نمایی">${icon('minus')}</button><button type="button" id="resetView" class="map-control fit-control">${icon('fit')}<span>نمای کامل</span></button><output id="zoomLevel" aria-live="polite" class="zoom-level">۱۰۰٪</output></div>
       <div class="map-viewport" id="mapViewport" tabindex="0" role="region" aria-label="جای نقشهٔ دانشگاه، برای بزرگ‌نمایی از دکمه‌ها یا دو انگشت استفاده کن"><div class="map-placeholder" id="mapContent"><svg viewBox="0 0 680 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M43 141 116 116 210 101 324 80 449 59 489 83 519 132 592 150 626 209 607 291 558 306 477 286 414 322 331 331 270 355 179 325 110 338 45 303 35 221Z"/></svg><span>نقشهٔ دانشگاه</span></div></div>
@@ -49,6 +49,14 @@
     document.title = `${title} | راه من`;
     const back = page === 'place' ? `map.html${place ? '?place=' + encodeURIComponent(place.id) : ''}` : 'index.html';
     let content = '<section class="empty-content" aria-label="توضیحات"></section>';
+    if (place?.id === 'toranj') content = `<section class="toranj-plans" aria-label="نقشهٔ طبقات ترنج">
+      <p>ساختمان ترنج شامل دو طبقه می‌باشد.</p>
+      <a href="assets/toranj-floors.webp">
+        <span class="plan-window"><img src="assets/toranj-floors.webp" alt="نقشهٔ همکف، ورودی ساختمان، کلاس‌ها، آتلیهٔ ۱۴ و سرویس بهداشتی"></span>
+        <span class="plan-window upstairs"><img src="assets/toranj-floors.webp" alt="نقشهٔ طبقهٔ اول، ورودی، آتلیه‌های ۱۵ تا ۱۷، سایت‌های ۳۱ تا ۳۸ و سرویس بهداشتی"></span>
+        مشاهدهٔ نقشه در اندازهٔ اصلی
+      </a>
+    </section>`;
     if (page === 'about') content = document.getElementById('about-content').innerHTML;
     if (page === 'place' && !place) content = '<p>این مکان در فهرست موجود نیست.</p>';
     return `<main id="main" class="detail-main"><a class="back-link" href="${back}">${icon('back')}<span>${page === 'place' ? 'برگشت به نقشه' : 'برگشت به خانه'}</span></a><div class="page-heading"><h1>${escape(title)}</h1>${place && db.location(place) ? `<p>${escape(db.location(place))}</p>` : ''}</div>${content}</main>`;
