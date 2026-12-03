@@ -51,9 +51,9 @@
     let content = '<section class="empty-content" aria-label="توضیحات"></section>';
     if (place?.id === 'toranj') content = `<section class="toranj-plans" aria-label="نقشهٔ طبقات ترنج">
       <p>ساختمان ترنج شامل دو طبقه می‌باشد.</p>
-      <a href="assets/toranj-floors.webp">
-        <span class="plan-window"><img src="assets/toranj-floors.webp" alt="نقشهٔ همکف، ورودی ساختمان، کلاس‌ها، آتلیهٔ ۱۴ و سرویس بهداشتی"></span>
-        <span class="plan-window upstairs"><img src="assets/toranj-floors.webp" alt="نقشهٔ طبقهٔ اول، ورودی، آتلیه‌های ۱۵ تا ۱۷، سایت‌های ۳۱ تا ۳۸ و سرویس بهداشتی"></span>
+      <a href="assets/toranj-floors.webp?v=2">
+        <span class="plan-window"><img src="assets/toranj-floors.webp?v=2" alt="نقشهٔ همکف، ورودی ساختمان، کلاس‌ها، آتلیهٔ ۱۴ و سرویس بهداشتی"></span>
+        <span class="plan-window upstairs"><img src="assets/toranj-floors.webp?v=2" alt="نقشهٔ طبقهٔ اول، ورودی، آتلیه‌های ۱۵ تا ۱۷، سایت‌های ۳۱ تا ۳۸ و سرویس بهداشتی"></span>
         مشاهدهٔ نقشه در اندازهٔ اصلی
       </a>
     </section>`;
