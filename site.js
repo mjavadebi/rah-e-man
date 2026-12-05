@@ -43,6 +43,14 @@
     <section class="destination-card" id="destinationCard" aria-label="مقصد انتخاب‌شده" hidden></section>
   </main>`;
   const titles = { help: 'راهنمای استفاده از سایت', university: 'راهنمای دانشگاه', about: 'دربارهٔ راه من', phase: 'فازهای دانشگاه' };
+  const usageGuide = `
+      <h2>چطور از راه من استفاده کنم؟</h2>
+      <h3>دنبال کلاس یا مکان خاصی می‌گردی؟</h3>
+      <p>توی صفحهٔ نقشه، نام مکان یا شمارهٔ کلاس رو جست‌وجو کن. از بین نتیجه‌ها، مقصدت رو انتخاب کن تا مشخصاتش رو ببینی. برای دیدن صفحهٔ اون مکان، روی «اطلاعات بیشتر» بزن.</p>
+      <a class="button" href="map.html?focus=search">باز کردن نقشه</a>
+      <h3>اولین بارته اینجایی؟</h3>
+      <p>برای آشنایی با بخش‌های مختلف دانشگاه و پیدا کردن اطلاعاتی که روزهای اول بهشون نیاز داری، به «راهنمای دانشگاه» سر بزن.</p>
+      <a class="button" href="university.html">راهنمای دانشگاه</a>`;
   const detailPage = () => {
     const place = page === 'place' ? db.get(params.get('id')) : null;
     const title = page === 'place' ? (place?.name || 'مکان پیدا نشد') : titles[page];
@@ -57,7 +65,12 @@
         مشاهدهٔ نقشه در اندازهٔ اصلی
       </a>
     </section>`;
-    if (page === 'about') content = document.getElementById('about-content').innerHTML;
+    if (page === 'help') content = `<section class="about-panel">${usageGuide}</section>`;
+    if (page === 'about') {
+      const template = document.getElementById('about-content');
+      template.content.querySelector('#guide').innerHTML = usageGuide;
+      content = template.innerHTML;
+    }
     if (page === 'place' && !place) content = '<p>این مکان در فهرست موجود نیست.</p>';
     return `<main id="main" class="detail-main"><a class="back-link" href="${back}">${icon('back')}<span>${page === 'place' ? 'برگشت به نقشه' : 'برگشت به خانه'}</span></a><div class="page-heading"><h1>${escape(title)}</h1>${place && db.location(place) ? `<p>${escape(db.location(place))}</p>` : ''}</div>${content}</main>`;
   };
