@@ -58,13 +58,14 @@
     const back = page === 'place' ? `map.html${place ? '?place=' + encodeURIComponent(place.id) : ''}` : 'index.html';
     let content = '<section class="empty-content" aria-label="توضیحات"></section>';
     if (place?.id === 'toranj') content = `<section class="toranj-plans" aria-label="نقشهٔ طبقات ترنج">
-      <p>ساختمان ترنج شامل دو طبقه می‌باشد.</p>
+      <p>ساختمان ترنج توی فاز ۳ قرار داره و دو طبقه داره. برای پیدا کردن کلاس، آتلیه یا سایت، نقشهٔ طبقه‌ات رو ببین.</p>
       <a href="assets/toranj-floors.webp?v=2">
-        <span class="plan-window"><img src="assets/toranj-floors.webp?v=2" alt="نقشهٔ همکف، ورودی ساختمان، کلاس‌ها، آتلیهٔ ۱۴ و سرویس بهداشتی"></span>
-        <span class="plan-window upstairs"><img src="assets/toranj-floors.webp?v=2" alt="نقشهٔ طبقهٔ اول، ورودی، آتلیه‌های ۱۵ تا ۱۷، سایت‌های ۳۱ تا ۳۸ و سرویس بهداشتی"></span>
+        <strong>همکف</strong><span class="plan-window"><img src="assets/toranj-floors.webp?v=2" alt="نقشهٔ همکف، ورودی ساختمان، کلاس‌ها، آتلیهٔ ۱۴ و سرویس بهداشتی"></span>
+        <strong>طبقهٔ اول</strong><span class="plan-window upstairs"><img src="assets/toranj-floors.webp?v=2" alt="نقشهٔ طبقهٔ اول، ورودی، آتلیه‌های ۱۵ تا ۱۷، سایت‌های ۳۱ تا ۳۸ و سرویس بهداشتی"></span>
         مشاهدهٔ نقشه در اندازهٔ اصلی
       </a>
     </section>`;
+    if (place && window.placeContent) content = window.placeContent(place, content);
     if (page === 'help') content = `<section class="about-panel">${usageGuide}</section>`;
     if (page === 'about') {
       const template = document.getElementById('about-content');

@@ -74,3 +74,10 @@
 .plan-window{display:block;position:relative;overflow:hidden;aspect-ratio:960/570;margin:24px 0}
 .plan-window img{position:absolute;left:-24.58333%;top:-26.31579%;width:151.25%;max-width:none;height:auto}
 .plan-window.upstairs img{top:-227.19298%}
+.place-copy{line-height:1.95;color:var(--ink)}
+.place-copy h2{color:var(--blue);font-size:19px;margin:22px 0 8px}
+.place-copy dl{margin:0 0 18px;border-top:2px solid var(--yellow)}
+.place-copy dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.place-copy dd{margin:0;font-weight:700;color:var(--blue)}
+.place-copy .text-link{display:inline-block;color:var(--blue);padding:10px 0}
+.place-updated{margin:26px 0 12px;color:var(--ink);font-size:13px}

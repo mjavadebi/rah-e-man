@@ -42,4 +42,21 @@ for (const file of ['index.html', 'map.html', 'place.html', 'help.html', 'univer
 for (const path of ['assets/rah-man-logo.jpg','assets/banner-university.webp','assets/banner-about.webp','assets/banner-map.webp']) {
   await access(new URL(`../${path}`, import.meta.url));
 }
-console.log(`Passed: ${db.places.length} unique destinations, room/floor assignments, empty content, numeral normalization, local pages and assets.`);
+console.log(`Passed: ${db.places.length} unique destinations, room/floor assignments, numeral normalization, local pages and assets.`);
+
+vm.runInContext(await readFile(new URL('../place-content.js', import.meta.url), 'utf8'), scope);
+const details = id => scope.window.placeContent(db.get(id), '');
+for (const [q, id, phrase] of [
+  ['آموزش','education','روزهای زوج'], ['کتابخانه فاز ۱','library-1','مرکزی'],
+  ['کتابخانه فاز ۳','library-3','تغییر'], ['انتشارات فاز ۱','publications-1','۱۵:۳۰'],
+  ['انتشارات فاز ۳','publications','۱۷:۳۰'], ['سلف','dining','https://samad.app/login'],
+  ['استخر','pool','همین ترم'], ['میلاد','milad','ورزشی'],
+  ['دفتر گروه گرافیک','department-graphics','مدیر گروه'],
+  ['دفتر گروه رشته دیگر','departments','مدیر گروه']
+]) {
+  assert.equal(db.search(q)[0]?.id,id,q);
+  assert.ok(details(id).includes(phrase) && details(id).includes('دی‌ماه ۱۴۰۵'),id);
+}
+for (const p of db.places.filter(p => p.type === 'department'))
+  assert.equal(details(p.id),details('departments'));
+for (const q of ['انتخاب واحد','سماد','بوستان','تاکسی']) assert.equal(db.search(q).length,0);
