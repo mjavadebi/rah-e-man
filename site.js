@@ -66,6 +66,7 @@
       </a>
     </section>`;
     if (place && window.placeContent) content = window.placeContent(place, content);
+    if (page === 'university') content = document.getElementById('campus-guide').outerHTML;
     if (page === 'help') content = `<section class="about-panel">${usageGuide}</section>`;
     if (page === 'about') {
       const template = document.getElementById('about-content');

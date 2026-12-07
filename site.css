@@ -81,3 +81,22 @@
 .place-copy dd{margin:0;font-weight:700;color:var(--blue)}
 .place-copy .text-link{display:inline-block;color:var(--blue);padding:10px 0}
 .place-updated{margin:26px 0 12px;color:var(--ink);font-size:13px}
+
+/* University guide */
+#campus-guide {color:var(--ink);line-height:2;padding-bottom:20px}
+#campus-guide p {margin:0 0 12px}
+#campus-guide strong,#campus-guide h2 {color:var(--blue);font-size:18px;font-weight:750}
+#campus-guide h2 {margin:20px 0 4px}
+#campus-guide h2:first-child {margin-top:0}
+#campus-guide details {border-bottom:1px solid var(--line)}
+#campus-guide details:first-of-type {border-top:1px solid var(--line);margin-top:24px}
+#campus-guide summary {display:flex;align-items:center;gap:12px;padding:17px 3px;line-height:1.6;cursor:pointer;list-style:none;color:var(--blue);font-size:17px;font-weight:700}
+#campus-guide summary::-webkit-details-marker {display:none}
+#campus-guide summary svg {width:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#campus-guide summary::after {content:'';margin-inline-start:auto;margin-left:6px;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}
+#campus-guide details[open] summary::after {transform:rotate(225deg)}
+#campus-guide details div {padding:3px 5px 18px}
+#campus-guide details a {color:var(--blue);text-decoration:underline;text-underline-offset:5px;font-weight:650}
+#campus-guide .taxi {display:block;width:fit-content;line-height:44px}
+.guide-map {display:grid;justify-items:start;gap:10px;margin:28px 0 18px}
+#campus-guide small {color:#50677d;font-size:13px}

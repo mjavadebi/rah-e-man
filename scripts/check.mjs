@@ -36,7 +36,7 @@ for (const file of ['index.html', 'map.html', 'place.html', 'help.html', 'univer
   assert.ok(html.includes('width=device-width'));
   assert.ok(!html.includes('src="data.js"'));
   for (const path of [...html.matchAll(/(?:src|href)="([^"?#]+)(?:[?#][^"]*)?"/g)].map(m => m[1])) {
-    if (!/^(https?:|data:)/.test(path)) await access(new URL(`../${path}`, import.meta.url));
+    if (!/^(https?:|tel:|data:)/.test(path)) await access(new URL(`../${path}`, import.meta.url));
   }
 }
 for (const path of ['assets/rah-man-logo.jpg','assets/banner-university.webp','assets/banner-about.webp','assets/banner-map.webp']) {
@@ -60,3 +60,9 @@ for (const [q, id, phrase] of [
 for (const p of db.places.filter(p => p.type === 'department'))
   assert.equal(details(p.id),details('departments'));
 for (const q of ['انتخاب واحد','سماد','بوستان','تاکسی']) assert.equal(db.search(q).length,0);
+
+const guide = await readFile(new URL('../university.html', import.meta.url), 'utf8');
+assert.equal(guide.match(/<details>/g)?.length, 5);
+assert.equal(guide.match(/href="tel:/g)?.length, 2);
+for (const link of ['place.html?id=toranj','map.html','https://samad.app/login','https://bustan.tvu.ac.ir/'])
+  assert.ok(guide.includes('href="' + link + '"'));
