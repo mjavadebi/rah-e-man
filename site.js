@@ -43,7 +43,7 @@
     <section class="map-search-section" aria-label="جست‌وجوی مقصد"><label class="field-label" for="placeSearch">کجا می‌خوای بری؟</label><form class="search-form" id="searchForm" role="search"><div class="search-input-wrap">${icon('search')}<input id="placeSearch" name="q" type="search" autocomplete="off" placeholder="نام مکان یا شماره کلاس" aria-controls="searchResults" enterkeyhint="search"><button type="button" class="clear-search" id="clearSearch" aria-label="پاک کردن جست‌وجو" hidden>${icon('close')}</button></div><button class="search-submit" type="submit">پیدا کن</button></form><p class="search-hint">مثلاً کلاس ۳۰۷، آتلیه ۱۵ یا ترنج</p><p class="sr-only" id="searchStatus" aria-live="polite" role="status"></p><div class="search-results" id="searchResults" hidden></div></section>
     <section class="destination-card" id="destinationCard" aria-label="مقصد انتخاب‌شده" hidden></section>
   </main>`;
-  const lessonsPage = () => `<main id="main" class="detail-main lesson-main"><a class="back-link" href="index.html">${icon('back')}برگشت به خانه</a><div class="page-heading"><h1>کلاسم کجاست؟</h1><p>نام درس یا استاد رو جست‌وجو کن.</p></div><p class="demo-notice" role="note">این برنامه فقط برای نمایش عملکرد سایت ساخته شده. نام استادها به درخواست طراح وارد شده، اما نسبت درس به کلاس، روز، ساعت و بقیهٔ اطلاعات ساختگی‌اند و برنامهٔ واقعی دانشگاه نیستند.</p><form id="lessonForm" class="search-form" role="search"><label class="sr-only" for="lessonSearch">نام درس یا استاد</label><div class="search-input-wrap">${icon('search')}<input id="lessonSearch" type="search" placeholder="مثلاً طراحی پوستر یا صدرممتاز" autocomplete="off" enterkeyhint="search" aria-controls="lessonResults"></div><button class="search-submit" type="submit">پیدا کن</button></form><p id="lessonCount" class="search-hint" role="status" aria-live="polite"></p><div id="lessonResults" class="lesson-results"></div></main>`;
+  const lessonsPage = () => `<main id="main" class="detail-main lesson-main"><a class="back-link" href="index.html">${icon('back')}برگشت به خانه</a><div class="page-heading"><h1>کلاسم کجاست؟</h1><p>نام درس یا استاد رو جست‌وجو کن.</p></div><p class="demo-notice" role="note">این برنامه فقط برای نمایش عملکرد سایت ساخته شده و کلاس، روز، ساعت و بقیهٔ اطلاعات ساختگی‌ هستند.</p><form id="lessonForm" class="search-form" role="search"><label class="sr-only" for="lessonSearch">نام درس یا استاد</label><div class="search-input-wrap">${icon('search')}<input id="lessonSearch" type="search" placeholder="مثلاً طراحی پوستر یا استاد صدر ممتاز" autocomplete="off" enterkeyhint="search" aria-controls="lessonResults"></div><button class="search-submit" type="submit">پیدا کن</button></form><p id="lessonCount" class="search-hint" role="status" aria-live="polite"></p><div id="lessonResults" class="lesson-results"></div></main>`;
   const titles = { help: 'راهنمای استفاده از سایت', university: 'راهنمای دانشگاه', about: 'دربارهٔ راه من', phase: 'فازهای دانشگاه' };
   const usageGuide = `
       <h2>چطور از راه من استفاده کنم؟</h2>
@@ -96,7 +96,8 @@
     const count = document.getElementById('lessonCount');
     const render = () => {
       const q = db.normalize(input.value);
-      const found = q ? window.RAH_LESSONS.filter(row => db.normalize(row.title + ' ' + row.teacher).includes(q)) : window.RAH_LESSONS;
+      const normalizedQuery = q.replace(/^استاد\s+/, '').replace(/\s+/g, '');
+      const found = q ? window.RAH_LESSONS.filter(row => db.normalize(row.title + ' ' + row.teacher).replace(/\s+/g, '').includes(normalizedQuery)) : window.RAH_LESSONS;
       count.textContent = q ? `${db.fa(found.length)} نتیجه پیدا شد` : 'همهٔ درس‌های نمونه';
       results.innerHTML = found.length ? found.map(row => {
         const place = db.get(row.placeId);
