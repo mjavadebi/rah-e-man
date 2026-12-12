@@ -28,10 +28,11 @@
   const cap = `<svg class="arch-cap" viewBox="0 0 374 83" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--blue)" d="M0 0h374v83H0z"/><path fill="white" d="M0 78C91-15 283-15 374 78v5H0z"/><path d="M7 79C99-4 275-4 367 79" fill="none" stroke="var(--yellow)" stroke-width="1.6"/></svg>`;
   const banner = (kind, title, subtitle, button, href) => `<section class="banner" aria-labelledby="banner-${kind}"><img class="banner-art" src="assets/banner-${kind}.webp" width="1200" height="600" alt="" loading="${kind === 'university' ? 'eager' : 'lazy'}"><div class="banner-copy"><h2 id="banner-${kind}">${title}</h2><p>${subtitle}</p><a class="button" href="${href}"><span>${button}</span>${icon('arrow')}</a></div></section>`;
   const home = () => `<main id="main" class="home-main">
-    ${cap}<section class="hero" aria-labelledby="heroTitle"><h1 id="heroTitle"><img src="assets/hero-lettering.webp" width="960" height="625" fetchpriority="high" alt="از اینجا به کجا؟"></h1><p class="hero-subtitle">مقصدت رو پیدا کن.</p><a class="home-search" href="map.html?focus=search" aria-label="جست‌وجوی مکان؛ باز کردن صفحه نقشه">${icon('search')}<span>نام مکان یا شماره کلاس</span></a><a class="lessons-home-link" href="lessons.html">نام درس یا استادت رو می‌دونی؟ کلاست رو پیدا کن ${icon("arrow")}</a></section>
+    ${cap}<section class="hero" aria-labelledby="heroTitle"><h1 id="heroTitle"><img src="assets/hero-lettering.webp" width="960" height="625" fetchpriority="high" alt="از اینجا به کجا؟"></h1><p class="hero-subtitle">مقصدت رو پیدا کن.</p><a class="home-search" href="map.html?focus=search" aria-label="جست‌وجوی مکان؛ باز کردن صفحه نقشه">${icon('search')}<span>نام مکان یا شماره کلاس</span></a></section>
     <div class="home-banners">
       ${banner('university', 'اولین بارته اینجایی؟', 'با دانشگاه آشنا شو', 'راهنمای دانشگاه', 'university.html')}
       ${banner('map', 'کجا می‌خوای بری؟', 'مقصدت رو روی نقشه پیدا کن', 'باز کردن نقشه', 'map.html')}
+      ${banner('lessons', 'کلاست کجاست؟', 'درس یا استادت رو جست‌وجو کن', 'پیدا کردن کلاس', 'lessons.html')}
       ${banner('about', 'دربارهٔ راه من', 'راهنمای استفاده و داستان ساخت', 'آشنایی با راه من', 'about.html')}
     </div>
   </main><footer class="site-footer" id="siteFooter"><strong>راه من</strong><p>راهنمای دانشگاه ملی مهارت شریعتی تهران</p><p>آدرس: خانی آباد نو</p><p>طراح سایت: فاطیما فیض آبادی</p><div class="footer-rule" aria-hidden="true"></div></footer>`;
