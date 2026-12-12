@@ -23,12 +23,12 @@
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const placeURL = id => `place.html?id=${encodeURIComponent(id)}`;
   const logo = `<svg class="brand-logo" viewBox="450 552 548 944" role="img" aria-label="راه من"><image href="assets/rah-man-logo.jpg" width="1447" height="2048" filter="url(#logoInk)"/></svg>`;
-  const header = `<header class="site-header"><button class="header-control menu-control" type="button" disabled aria-label="فهرست" aria-disabled="true">${icon('menu')}</button><a class="brand header-control" href="index.html" aria-label="راه من، خانه">${logo}</a><a class="header-control" href="help.html" aria-label="راهنمای استفاده از سایت">${icon('help')}</a></header>`;
+  const header = `<header class="site-header"><button class="header-control menu-control" type="button" aria-label="باز کردن فهرست" aria-expanded="false" aria-controls="siteMenu">${icon('menu')}</button><a class="brand header-control" href="index.html" aria-label="راه من، خانه">${logo}</a><a class="header-control" href="help.html" aria-label="راهنمای استفاده از سایت">${icon('help')}</a></header><nav id="siteMenu" class="site-menu" aria-label="فهرست بخش‌ها" hidden><a href="lessons.html">کلاسم کجاست؟</a><a href="map.html">نقشهٔ دانشگاه</a><a href="university.html">راهنمای دانشگاه</a><a href="about.html">دربارهٔ راه من</a></nav>`;
   const nav = `<nav class="bottom-nav" aria-label="ناوبری اصلی"><a href="map.html" ${page === 'map' ? 'aria-current="page"' : ''}>${icon('map')}<span>نقشه</span></a><a href="index.html" ${page === 'home' ? 'aria-current="page"' : ''}>${icon('home')}<span>خانه</span></a><a href="university.html" ${['university', 'phase'].includes(page) ? 'aria-current="page"' : ''}>${icon('campus')}<span>دانشگاه</span></a></nav>`;
   const cap = `<svg class="arch-cap" viewBox="0 0 374 83" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--blue)" d="M0 0h374v83H0z"/><path fill="white" d="M0 78C91-15 283-15 374 78v5H0z"/><path d="M7 79C99-4 275-4 367 79" fill="none" stroke="var(--yellow)" stroke-width="1.6"/></svg>`;
   const banner = (kind, title, subtitle, button, href) => `<section class="banner" aria-labelledby="banner-${kind}"><img class="banner-art" src="assets/banner-${kind}.webp" width="1200" height="600" alt="" loading="${kind === 'university' ? 'eager' : 'lazy'}"><div class="banner-copy"><h2 id="banner-${kind}">${title}</h2><p>${subtitle}</p><a class="button" href="${href}"><span>${button}</span>${icon('arrow')}</a></div></section>`;
   const home = () => `<main id="main" class="home-main">
-    ${cap}<section class="hero" aria-labelledby="heroTitle"><h1 id="heroTitle"><img src="assets/hero-lettering.webp" width="960" height="625" fetchpriority="high" alt="از اینجا به کجا؟"></h1><p class="hero-subtitle">مقصدت رو پیدا کن.</p><a class="home-search" href="map.html?focus=search" aria-label="جست‌وجوی مکان؛ باز کردن صفحه نقشه">${icon('search')}<span>نام مکان یا شماره کلاس</span></a></section>
+    ${cap}<section class="hero" aria-labelledby="heroTitle"><h1 id="heroTitle"><img src="assets/hero-lettering.webp" width="960" height="625" fetchpriority="high" alt="از اینجا به کجا؟"></h1><p class="hero-subtitle">مقصدت رو پیدا کن.</p><a class="home-search" href="map.html?focus=search" aria-label="جست‌وجوی مکان؛ باز کردن صفحه نقشه">${icon('search')}<span>نام مکان یا شماره کلاس</span></a><a class="lessons-home-link" href="lessons.html">نام درس یا استادت رو می‌دونی؟ کلاست رو پیدا کن ${icon("arrow")}</a></section>
     <div class="home-banners">
       ${banner('university', 'اولین بارته اینجایی؟', 'با دانشگاه آشنا شو', 'راهنمای دانشگاه', 'university.html')}
       ${banner('map', 'کجا می‌خوای بری؟', 'مقصدت رو روی نقشه پیدا کن', 'باز کردن نقشه', 'map.html')}
@@ -42,6 +42,7 @@
     <section class="map-search-section" aria-label="جست‌وجوی مقصد"><label class="field-label" for="placeSearch">کجا می‌خوای بری؟</label><form class="search-form" id="searchForm" role="search"><div class="search-input-wrap">${icon('search')}<input id="placeSearch" name="q" type="search" autocomplete="off" placeholder="نام مکان یا شماره کلاس" aria-controls="searchResults" enterkeyhint="search"><button type="button" class="clear-search" id="clearSearch" aria-label="پاک کردن جست‌وجو" hidden>${icon('close')}</button></div><button class="search-submit" type="submit">پیدا کن</button></form><p class="search-hint">مثلاً کلاس ۳۰۷، آتلیه ۱۵ یا ترنج</p><p class="sr-only" id="searchStatus" aria-live="polite" role="status"></p><div class="search-results" id="searchResults" hidden></div></section>
     <section class="destination-card" id="destinationCard" aria-label="مقصد انتخاب‌شده" hidden></section>
   </main>`;
+  const lessonsPage = () => `<main id="main" class="detail-main lesson-main"><a class="back-link" href="index.html">${icon('back')}برگشت به خانه</a><div class="page-heading"><h1>کلاسم کجاست؟</h1><p>نام درس یا استاد رو جست‌وجو کن.</p></div><p class="demo-notice" role="note">این برنامه فقط برای نمایش عملکرد سایت ساخته شده. نام استادها به درخواست طراح وارد شده، اما نسبت درس به کلاس، روز، ساعت و بقیهٔ اطلاعات ساختگی‌اند و برنامهٔ واقعی دانشگاه نیستند.</p><form id="lessonForm" class="search-form" role="search"><label class="sr-only" for="lessonSearch">نام درس یا استاد</label><div class="search-input-wrap">${icon('search')}<input id="lessonSearch" type="search" placeholder="مثلاً طراحی پوستر یا صدرممتاز" autocomplete="off" enterkeyhint="search" aria-controls="lessonResults"></div><button class="search-submit" type="submit">پیدا کن</button></form><p id="lessonCount" class="search-hint" role="status" aria-live="polite"></p><div id="lessonResults" class="lesson-results"></div></main>`;
   const titles = { help: 'راهنمای استفاده از سایت', university: 'راهنمای دانشگاه', about: 'دربارهٔ راه من', phase: 'فازهای دانشگاه' };
   const usageGuide = `
       <h2>چطور از راه من استفاده کنم؟</h2>
@@ -77,7 +78,35 @@
     return `<main id="main" class="detail-main"><a class="back-link" href="${back}">${icon('back')}<span>${page === 'place' ? 'برگشت به نقشه' : 'برگشت به خانه'}</span></a><div class="page-heading"><h1>${escape(title)}</h1>${place && db.location(place) ? `<p>${escape(db.location(place))}</p>` : ''}</div>${content}</main>`;
   };
   document.body.classList.add(page === 'home' ? 'is-home' : 'is-inner');
-  document.getElementById('app').innerHTML = `<svg class="svg-defs" aria-hidden="true"><defs><filter id="logoInk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.25" intercept="-.25"/><feFuncG type="linear" slope=".80392" intercept=".19608"/><feFuncB type="linear" slope=".41667" intercept=".58333"/></feComponentTransfer></filter></defs></svg><a class="skip-link" href="#main">رفتن به محتوای اصلی</a><div class="app-shell">${header}${page === 'home' ? home() : page === 'map' ? map() : detailPage()}${nav}</div>`;
+  document.getElementById('app').innerHTML = `<svg class="svg-defs" aria-hidden="true"><defs><filter id="logoInk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.25" intercept="-.25"/><feFuncG type="linear" slope=".80392" intercept=".19608"/><feFuncB type="linear" slope=".41667" intercept=".58333"/></feComponentTransfer></filter></defs></svg><a class="skip-link" href="#main">رفتن به محتوای اصلی</a><div class="app-shell">${header}${page === 'home' ? home() : page === 'map' ? map() : page === 'lessons' ? lessonsPage() : detailPage()}${nav}</div>`;
+  const menuButton = document.querySelector('.menu-control');
+  const siteMenu = document.getElementById('siteMenu');
+  const closeMenu = () => { siteMenu.hidden = true; menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'باز کردن فهرست'); };
+  menuButton.addEventListener('click', () => {
+    siteMenu.hidden = !siteMenu.hidden;
+    menuButton.setAttribute('aria-expanded', String(!siteMenu.hidden));
+    menuButton.setAttribute('aria-label', siteMenu.hidden ? 'باز کردن فهرست' : 'بستن فهرست');
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+  document.addEventListener('click', event => { if (!siteMenu.hidden && !siteMenu.contains(event.target) && !menuButton.contains(event.target)) closeMenu(); });
+  if (page === 'lessons') {
+    const input = document.getElementById('lessonSearch');
+    const results = document.getElementById('lessonResults');
+    const count = document.getElementById('lessonCount');
+    const render = () => {
+      const q = db.normalize(input.value);
+      const found = q ? window.RAH_LESSONS.filter(row => db.normalize(row.title + ' ' + row.teacher).includes(q)) : window.RAH_LESSONS;
+      count.textContent = q ? `${db.fa(found.length)} نتیجه پیدا شد` : 'همهٔ درس‌های نمونه';
+      results.innerHTML = found.length ? found.map(row => {
+        const place = db.get(row.placeId);
+        const locationLabel = place ? `${place.name}، ${db.location(place)}` : 'مکان مشخص نشده';
+        return `<article class="lesson-card"><h2>${escape(row.title)}</h2><p>استاد ${escape(row.teacher)} · ${escape(row.day)} · ${escape(row.time)}</p><p>${escape(locationLabel)}</p><a class="button" href="map.html?place=${encodeURIComponent(row.placeId)}">نمایش مکان در نقشه ${icon('arrow')}</a></article>`;
+      }).join('') : '<p class="lesson-empty">در برنامهٔ نمونه نتیجه‌ای پیدا نشد. نام درس یا استاد رو دوباره بررسی کن.</p>';
+    };
+    document.getElementById('lessonForm').addEventListener('submit', event => { event.preventDefault(); render(); });
+    input.addEventListener('input', render);
+    render();
+  }
   if (page === 'about') {
     const tabs = [...document.querySelectorAll('.about-tabs [role="tab"]')];
     function selectTab(selected) {
