@@ -23,7 +23,7 @@
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const placeURL = id => `place.html?id=${encodeURIComponent(id)}`;
   const logo = `<svg class="brand-logo" viewBox="450 552 548 944" role="img" aria-label="راه من"><image href="assets/rah-man-logo.jpg" width="1447" height="2048" filter="url(#logoInk)"/></svg>`;
-  const header = `<header class="site-header"><button class="header-control menu-control" type="button" aria-label="باز کردن فهرست" aria-expanded="false" aria-controls="siteMenu">${icon('menu')}</button><a class="brand header-control" href="index.html" aria-label="راه من، خانه">${logo}</a><a class="header-control" href="help.html" aria-label="راهنمای استفاده از سایت">${icon('help')}</a></header><nav id="siteMenu" class="site-menu" aria-label="فهرست بخش‌ها" hidden><a href="lessons.html">کلاسم کجاست؟</a><a href="map.html">نقشهٔ دانشگاه</a><a href="university.html">راهنمای دانشگاه</a><a href="about.html">دربارهٔ راه من</a></nav>`;
+  const header = `<header class="site-header"><button class="header-control menu-control" type="button" aria-label="باز کردن فهرست" aria-expanded="false" aria-controls="siteMenu">${icon('menu')}</button><a class="brand header-control" href="index.html" aria-label="راه من، خانه">${logo}</a><a class="header-control" href="help.html" aria-label="راهنمای استفاده از سایت">${icon('help')}</a></header><nav id="siteMenu" class="site-menu" aria-label="فهرست بخش‌ها" hidden><a href="lessons.html">کلاسم کجاست؟</a><a href="events.html">رویدادهای دانشگاه</a><a href="map.html">نقشهٔ دانشگاه</a><a href="university.html">راهنمای دانشگاه</a><a href="about.html">دربارهٔ راه من</a></nav>`;
   const nav = `<nav class="bottom-nav" aria-label="ناوبری اصلی"><a href="map.html" ${page === 'map' ? 'aria-current="page"' : ''}>${icon('map')}<span>نقشه</span></a><a href="index.html" ${page === 'home' ? 'aria-current="page"' : ''}>${icon('home')}<span>خانه</span></a><a href="university.html" ${['university', 'phase'].includes(page) ? 'aria-current="page"' : ''}>${icon('campus')}<span>دانشگاه</span></a></nav>`;
   const cap = `<svg class="arch-cap" viewBox="0 0 374 83" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--blue)" d="M0 0h374v83H0z"/><path fill="white" d="M0 78C91-15 283-15 374 78v5H0z"/><path d="M7 79C99-4 275-4 367 79" fill="none" stroke="var(--yellow)" stroke-width="1.6"/></svg>`;
   const banner = (kind, title, subtitle, button, href) => `<section class="banner" aria-labelledby="banner-${kind}"><img class="banner-art" src="assets/banner-${kind}.webp" width="1200" height="600" alt="" loading="${kind === 'university' ? 'eager' : 'lazy'}"><div class="banner-copy"><h2 id="banner-${kind}">${title}</h2><p>${subtitle}</p><a class="button" href="${href}"><span>${button}</span>${icon('arrow')}</a></div></section>`;
@@ -44,7 +44,7 @@
     <section class="destination-card" id="destinationCard" aria-label="مقصد انتخاب‌شده" hidden></section>
   </main>`;
   const lessonsPage = () => `<main id="main" class="detail-main lesson-main"><a class="back-link" href="index.html">${icon('back')}برگشت به خانه</a><div class="page-heading"><h1>کلاسم کجاست؟</h1><p>نام درس یا استاد رو جست‌وجو کن.</p></div><p class="demo-notice" role="note">این برنامه فقط برای نمایش عملکرد سایت ساخته شده و کلاس، روز، ساعت و بقیهٔ اطلاعات ساختگی‌ هستند.</p><form id="lessonForm" class="search-form" role="search"><label class="sr-only" for="lessonSearch">نام درس یا استاد</label><div class="search-input-wrap">${icon('search')}<input id="lessonSearch" type="search" placeholder="مثلاً طراحی پوستر یا استاد صدر ممتاز" autocomplete="off" enterkeyhint="search" aria-controls="lessonResults"></div><button class="search-submit" type="submit">پیدا کن</button></form><p id="lessonCount" class="search-hint" role="status" aria-live="polite"></p><div id="lessonResults" class="lesson-results"></div></main>`;
-  const titles = { help: 'راهنمای استفاده از سایت', university: 'راهنمای دانشگاه', about: 'دربارهٔ راه من', phase: 'فازهای دانشگاه' };
+  const titles = { help: 'راهنمای استفاده از سایت', university: 'راهنمای دانشگاه', about: 'دربارهٔ راه من', phase: 'فازهای دانشگاه', events: 'رویدادهای دانشگاه' };
   const usageGuide = `
       <h2>چطور از راه من استفاده کنم؟</h2>
       <h3>دنبال کلاس یا مکان خاصی می‌گردی؟</h3>
@@ -69,6 +69,7 @@
     </section>`;
     if (place && window.placeContent) content = window.placeContent(place, content);
     if (page === 'university') content = document.getElementById('campus-guide').outerHTML;
+    if (page === 'events') content = '<div id="events-root"></div>';
     if (page === 'help') content = `<section class="about-panel">${usageGuide}</section>`;
     if (page === 'about') {
       const template = document.getElementById('about-content');
