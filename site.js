@@ -29,14 +29,14 @@
   const home = () => `<main id="main" class="home-main">
     <section class="hero" aria-labelledby="heroTitle">
       <h1 id="heroTitle">کلاست کجاست؟</h1>
-      <p class="hero-subtitle">شمارهٔ کلاس یا اسم مکان رو جست‌وجو کن و جاش رو روی نقشه ببین.</p>
-      <a class="hero-map" href="map.html">مشاهدهٔ نقشه</a>
+      <p class="hero-subtitle">شماره‌ی کلاس یا اسم مکان رو جست‌وجو کن و جاش رو روی نقشه ببین.</p>
+      <a class="hero-map" href="map.html">مشاهده‌ی نقشه</a>
     </section>
     <div class="home-banners">
       ${banner('university', 'اولین بارته اینجایی؟', 'با دانشگاه آشنا شو', 'راهنمای دانشگاه', 'university.html')}
       ${banner('map', 'کجا می‌خوای بری؟', 'مقصدت رو روی نقشه پیدا کن', 'باز کردن نقشه', 'map.html')}
       ${banner('lessons', 'کلاست کجاست؟', 'درس یا استادت رو جست‌وجو کن', 'پیدا کردن کلاس', 'lessons.html')}
-      ${banner('about', 'دربارهٔ راه من', 'راهنمای استفاده و داستان ساخت', 'آشنایی با راه من', 'about.html')}
+      ${banner('about', 'درباره‌ی راه من', 'راهنمای استفاده و داستان ساخت', 'آشنایی با راه من', 'about.html')}
     </div>
   </main><footer class="site-footer" id="siteFooter"><strong>راه من</strong><p>راهنمای دانشگاه ملی مهارت شریعتی تهران</p><p>آدرس: خانی آباد نو</p><p>طراح سایت: فاطیما فیض آبادی</p><div class="footer-rule" aria-hidden="true"></div></footer>`;
   const map = () => `<main id="main" class="map-main"><div class="page-heading"><h1>مقصدت رو پیدا کن</h1><p>روی نقشه انتخاب کن یا نام و شمارهٔ مکان رو جست‌وجو کن.</p></div>
