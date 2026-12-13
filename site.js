@@ -25,10 +25,13 @@
   const logo = `<svg class="brand-logo" viewBox="450 552 548 944" role="img" aria-label="راه من"><image href="assets/rah-man-logo.jpg" width="1447" height="2048" filter="url(#logoInk)"/></svg>`;
   const header = `<header class="site-header"><button class="header-control menu-control" type="button" aria-label="باز کردن فهرست" aria-expanded="false" aria-controls="siteMenu">${icon('menu')}</button><a class="brand header-control" href="index.html" aria-label="راه من، خانه">${logo}</a><a class="header-control" href="help.html" aria-label="راهنمای استفاده از سایت">${icon('help')}</a></header><nav id="siteMenu" class="site-menu" aria-label="فهرست بخش‌ها" hidden><a href="lessons.html">کلاسم کجاست؟</a><a href="events.html">رویدادهای دانشگاه</a><a href="map.html">نقشهٔ دانشگاه</a><a href="university.html">راهنمای دانشگاه</a><a href="about.html">دربارهٔ راه من</a></nav>`;
   const nav = `<nav class="bottom-nav" aria-label="ناوبری اصلی"><a href="map.html" ${page === 'map' ? 'aria-current="page"' : ''}>${icon('map')}<span>نقشه</span></a><a href="index.html" ${page === 'home' ? 'aria-current="page"' : ''}>${icon('home')}<span>خانه</span></a><a href="university.html" ${['university', 'phase'].includes(page) ? 'aria-current="page"' : ''}>${icon('campus')}<span>دانشگاه</span></a></nav>`;
-  const cap = `<svg class="arch-cap" viewBox="0 0 374 83" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--blue)" d="M0 0h374v83H0z"/><path fill="white" d="M0 78C91-15 283-15 374 78v5H0z"/><path d="M7 79C99-4 275-4 367 79" fill="none" stroke="var(--yellow)" stroke-width="1.6"/></svg>`;
   const banner = (kind, title, subtitle, button, href) => `<section class="banner" aria-labelledby="banner-${kind}"><img class="banner-art" src="assets/banner-${kind}.webp" width="1200" height="600" alt="" loading="${kind === 'university' ? 'eager' : 'lazy'}"><div class="banner-copy"><h2 id="banner-${kind}">${title}</h2><p>${subtitle}</p><a class="button" href="${href}"><span>${button}</span>${icon('arrow')}</a></div></section>`;
   const home = () => `<main id="main" class="home-main">
-    ${cap}<section class="hero" aria-labelledby="heroTitle"><h1 id="heroTitle"><img src="assets/hero-lettering.webp" width="960" height="625" fetchpriority="high" alt="از اینجا به کجا؟"></h1><p class="hero-subtitle">مقصدت رو پیدا کن.</p><a class="home-search" href="map.html?focus=search" aria-label="جست‌وجوی مکان؛ باز کردن صفحه نقشه">${icon('search')}<span>نام مکان یا شماره کلاس</span></a></section>
+    <section class="hero" aria-labelledby="heroTitle">
+      <h1 id="heroTitle">کلاست کجاست؟</h1>
+      <p class="hero-subtitle">شمارهٔ کلاس یا اسم مکان رو جست‌وجو کن و جاش رو روی نقشه ببین.</p>
+      <a class="hero-map" href="map.html">مشاهدهٔ نقشه</a>
+    </section>
     <div class="home-banners">
       ${banner('university', 'اولین بارته اینجایی؟', 'با دانشگاه آشنا شو', 'راهنمای دانشگاه', 'university.html')}
       ${banner('map', 'کجا می‌خوای بری؟', 'مقصدت رو روی نقشه پیدا کن', 'باز کردن نقشه', 'map.html')}
