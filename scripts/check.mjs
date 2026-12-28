@@ -59,10 +59,37 @@ for (const [q, id, phrase] of [
 }
 for (const p of db.places.filter(p => p.type === 'department'))
   assert.equal(details(p.id),details('departments'));
-for (const q of ['انتخاب واحد','سماد','بوستان','تاکسی']) assert.equal(db.search(q).length,0);
+for (const q of ['انتخاب واحد','سماد','سامانه بوستان','تاکسی']) assert.equal(db.search(q).length,0);
 
 const guide = await readFile(new URL('../university.html', import.meta.url), 'utf8');
 assert.equal(guide.match(/<details>/g)?.length, 5);
 assert.equal(guide.match(/href="tel:/g)?.length, 2);
 for (const link of ['place.html?id=toranj','map.html','https://samad.app/login','https://bustan.tvu.ac.ir/'])
   assert.ok(guide.includes('href="' + link + '"'));
+
+// The map template is a drawing only. All visible names come from the same
+// catalog that powers the search box, including alternate Toranj floors.
+const mapHTML = await readFile(new URL('../map.html', import.meta.url), 'utf8');
+const plan = mapHTML.match(/<template id="campusPlan">([\s\S]*?)<\/template>/)?.[1];
+assert.ok(plan && !/<text\b|پارکینگ خصوصی|L145 715|map-placeholder/.test(plan));
+const mapped = new Set([...plan.matchAll(/data-(?:place|upper)="([^"]+)"/g)].map(m=>m[1]));
+for (const id of mapped) {
+  const place = db.get(id);
+  assert.ok(place, 'Unknown map feature ' + id);
+  assert.equal(db.search(place.name)[0]?.id,id,place.name);
+}
+for (const p of db.places) {
+  if (p.number != null) assert.ok(mapped.has(p.id),p.id);
+  if (p.building === 'toranj') {
+    const attr = p.floor === 1 ? 'data-upper' : 'data-place';
+    assert.ok(plan.includes(attr + '="' + p.id + '"'),p.id);
+  }
+}
+for (const [q,id] of [
+  ['بوستان','bustan'], ['کتابخانه‌ی فاز ۳','library-3'], ['wc','restroom'],
+  ['آتلیه ۳','atelier-3'], ['فاز ۳','phase-3'], ['سایت٣٥','site-35'],
+  ['ساختمان ترنج','toranj'], ['۳۰۲','class-302'], ['کلاس ۳۰۶','class-306']
+]) assert.equal(db.search(q)[0]?.id,id,q);
+assert.equal(db.search('پارکینگ خصوصی').length,0);
+assert.equal(db.search('آتلیه ۳').length,1);
+console.log('Passed: ' + mapped.size + ' map destinations, search, room and floor bindings.');

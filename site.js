@@ -39,9 +39,14 @@
       ${banner('about', 'درباره‌ی راه من', 'راهنمای استفاده و داستان ساخت', 'آشنایی با راه من', 'about.html')}
     </div>
   </main><footer class="site-footer" id="siteFooter"><strong>راه من</strong><p>راهنمای دانشگاه ملی مهارت شریعتی تهران</p><p>آدرس: خانی آباد نو</p><p>طراح سایت: فاطیما فیض آبادی</p><div class="footer-rule" aria-hidden="true"></div></footer>`;
-  const map = () => `<main id="main" class="map-main"><div class="page-heading"><h1>مقصدت رو پیدا کن</h1><p>روی نقشه انتخاب کن یا نام و شمارهٔ مکان رو جست‌وجو کن.</p></div>
+  const map = () => `<main id="main" class="map-main"><div class="page-heading"><h1>مقصدت رو پیدا کن</h1><p>برای دیدن اسم مکان‌ها روی نقشه زوم کن.</p></div>
     <section class="map-area" aria-label="نقشهٔ دانشگاه"><div class="map-toolbar"><button type="button" id="zoomIn" class="map-control" aria-label="بزرگ‌نمایی">${icon('plus')}</button><button type="button" id="zoomOut" class="map-control" aria-label="کوچک‌نمایی">${icon('minus')}</button><button type="button" id="resetView" class="map-control fit-control">${icon('fit')}<span>نمای کامل</span></button><output id="zoomLevel" aria-live="polite" class="zoom-level">۱۰۰٪</output></div>
-      <div class="map-viewport" id="mapViewport" tabindex="0" role="region" aria-label="جای نقشهٔ دانشگاه، برای بزرگ‌نمایی از دکمه‌ها یا دو انگشت استفاده کن"><div class="map-placeholder" id="mapContent"><svg viewBox="0 0 680 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M43 141 116 116 210 101 324 80 449 59 489 83 519 132 592 150 626 209 607 291 558 306 477 286 414 322 331 331 270 355 179 325 110 338 45 303 35 221Z"/></svg><span>نقشهٔ دانشگاه</span></div></div>
+      <div class="map-viewport" id="mapViewport" tabindex="0" role="region" aria-label="نقشه‌ی دانشگاه. برای زوم از دکمه‌ها یا دو انگشت و برای حرکت از کشیدن نقشه یا کلیدهای جهت استفاده کن.">
+        <div class="floor-picker" id="toranjFloors" role="group" aria-label="طبقه‌ی ساختمان ترنج" hidden>
+          <button type="button" data-floor="0" aria-pressed="true">همکف</button>
+          <button type="button" data-floor="1" aria-pressed="false">طبقه‌ی اول</button>
+        </div>
+      </div>
     </section>
     <section class="map-search-section" aria-label="جست‌وجوی مقصد"><label class="field-label" for="placeSearch">کجا می‌خوای بری؟</label><form class="search-form" id="searchForm" role="search"><div class="search-input-wrap">${icon('search')}<input id="placeSearch" name="q" type="search" autocomplete="off" placeholder="نام مکان یا شماره کلاس" aria-controls="searchResults" enterkeyhint="search"><button type="button" class="clear-search" id="clearSearch" aria-label="پاک کردن جست‌وجو" hidden>${icon('close')}</button></div><button class="search-submit" type="submit">پیدا کن</button></form><p class="search-hint">مثلاً کلاس ۳۰۷، آتلیه ۱۵ یا ترنج</p><p class="sr-only" id="searchStatus" aria-live="polite" role="status"></p><div class="search-results" id="searchResults" hidden></div></section>
     <section class="destination-card" id="destinationCard" aria-label="مقصد انتخاب‌شده" hidden></section>
@@ -51,7 +56,7 @@
   const usageGuide = `
       <h2>چطور از راه من استفاده کنم؟</h2>
       <h3>دنبال کلاس یا مکان خاصی می‌گردی؟</h3>
-      <p>توی صفحهٔ نقشه، نام مکان یا شمارهٔ کلاس رو جست‌وجو کن. از بین نتیجه‌ها، مقصدت رو انتخاب کن تا مشخصاتش رو ببینی. برای دیدن صفحهٔ اون مکان، روی «اطلاعات بیشتر» بزن.</p>
+      <p>توی صفحهٔ نقشه، نام مکان یا شمارهٔ کلاس رو جست‌وجو کن. از بین نتیجه‌ها، مقصدت رو انتخاب کن تا نقشه روی اون زوم کنه و رنگش عوض بشه. با «نمای کامل» دوباره کل دانشگاه رو می‌بینی. برای دیدن صفحهٔ اون مکان، روی «اطلاعات بیشتر» بزن.</p>
       <a class="button" href="map.html?focus=search">باز کردن نقشه</a>
       <h3>اولین بارته اینجایی؟</h3>
       <p>برای آشنایی با بخش‌های مختلف دانشگاه و پیدا کردن اطلاعاتی که روزهای اول بهشون نیاز داری، به «راهنمای دانشگاه» سر بزن.</p>
@@ -173,26 +178,36 @@
   const clear = document.getElementById('clearSearch');
   const card = document.getElementById('destinationCard');
   const form = document.getElementById('searchForm');
-  let matches = [], selectedId = null;
+  let matches = [], selectedId = null, queryTimer;
   const replaceParams = value => {
+    clearTimeout(queryTimer);
+    if (location.search.slice(1) === value) return;
     try { history.replaceState(null, '', `map.html${value ? '?' + value : ''}`); } catch (_) { /* file:// may restrict history */ }
   };
+  function showMap() {
+    const area = document.querySelector('.map-area');
+    const bounds = area.getBoundingClientRect();
+    const bottom = document.querySelector('.bottom-nav').getBoundingClientRect().top;
+    if (bounds.top < 0 || bounds.bottom > bottom || card.getBoundingClientRect().bottom > bottom) {
+      area.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start'});
+    }
+  }
   const select = place => {
     selectedId = place.id;
     input.value = place.name;
     clear.hidden = false;
     results.hidden = true;
     card.hidden = false;
-    card.innerHTML = `<div class="destination-title">${icon('pin')}<h2>${escape(place.name)}</h2><button type="button" class="icon-button" id="deselectPlace" aria-label="بستن مقصد انتخاب‌شده">${icon('close')}</button></div>${db.location(place) ? `<p>${escape(db.location(place))}</p>` : ''}<div class="destination-actions"><a class="button" href="${placeURL(place.id)}">اطلاعات بیشتر</a>${place.building ? `<a class="text-link" href="${placeURL(place.building)}">${escape(db.get(place.building).name)}</a>` : ''}</div>`;
-    document.getElementById('deselectPlace').addEventListener('click', () => { resetSearch(); input.focus(); });
-    status.textContent = `${place.name} انتخاب شد. ${db.location(place)}`;
+    const note = campus.focus(place);
+    card.innerHTML = `<div class="destination-title">${icon('pin')}<h2>${escape(place.name)}</h2><button type="button" class="icon-button" id="deselectPlace" aria-label="بستن مقصد انتخاب‌شده">${icon('close')}</button></div>${db.location(place) ? `<p>${escape(db.location(place))}</p>` : ''}${note ? `<p class="position-note">${escape(note)}</p>` : ''}<div class="destination-actions"><a class="button" href="${placeURL(place.id)}">اطلاعات بیشتر</a>${place.building ? `<a class="text-link" href="${placeURL(place.building)}">${escape(db.get(place.building).name)}</a>` : ''}</div>`;
+    document.getElementById('deselectPlace').addEventListener('click', () => { resetSearch(); document.getElementById('mapViewport').focus({preventScroll:true}); });
+    status.textContent = `${place.name} انتخاب شد. ${db.location(place)} ${note}`;
     replaceParams(new URLSearchParams({ place: place.id }).toString());
     input.blur();
-    // Map coordinates are intentionally absent until the final campus SVG is supplied.
-    // An accurate marker/focus can be added here without changing search or URLs.
-    card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
+    requestAnimationFrame(showMap);
   };
-  function resetSearch() {
+  function resetSearch(resetView = true) {
+    if (resetView) campus.reset();
     input.value = '';
     selectedId = null;
     results.replaceChildren();
@@ -206,13 +221,14 @@
   const renderResults = () => {
     const query = input.value.trim();
     clear.hidden = !query;
-    if (selectedId) { selectedId = null; card.hidden = true; }
     if (!query) { resetSearch(); return; }
+    if (selectedId) { selectedId = null; card.hidden = true; campus.reset(); }
     matches = db.search(query);
     results.hidden = false;
     results.innerHTML = matches.length ? `<p class="result-count">${db.fa(matches.length)} مکان پیدا شد</p><ul>${matches.map(place => `<li><button type="button" class="result-item" data-place-id="${escape(place.id)}">${icon('pin')}<span><strong>${escape(place.name)}</strong>${db.location(place) ? `<small>${escape(db.location(place))}</small>` : ''}</span>${icon('arrow')}</button></li>`).join('')}</ul>` : '<div class="empty-results"><strong>مکانی پیدا نشد</strong><p>نام یا شماره رو دوباره بررسی کن.</p></div>';
     status.textContent = matches.length ? `${db.fa(matches.length)} مکان پیدا شد` : 'مکانی پیدا نشد';
-    replaceParams(new URLSearchParams({ q: query }).toString());
+    clearTimeout(queryTimer);
+    queryTimer = setTimeout(() => replaceParams(new URLSearchParams({ q: query }).toString()), 250);
   };
   input.addEventListener('input', renderResults);
   input.addEventListener('focus', () => { if (input.value && !selectedId) renderResults(); });
@@ -223,9 +239,9 @@
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (selectedId) { card.scrollIntoView({ block: 'nearest' }); return; }
+    if (selectedId) { select(db.get(selectedId)); return; }
     renderResults();
-    if (matches.length === 1) select(matches[0]);
+    if (matches.length === 1 || db.exact(input.value, matches[0])) select(matches[0]);
     else results.querySelector('button')?.focus();
   });
   input.addEventListener('keydown', event => {
@@ -239,63 +255,12 @@
     if (event.key === 'ArrowUp') { event.preventDefault(); index > 0 ? buttons[index - 1].focus() : input.focus(); }
     if (event.key === 'Escape') { results.hidden = true; input.focus(); }
   });
-  // Zoom/pan stays inside this map viewport; the web page never scrolls sideways.
-  const viewport = document.getElementById('mapViewport');
-  const content = document.getElementById('mapContent');
-  const zoomOutput = document.getElementById('zoomLevel');
-  let scale = 1, x = 0, y = 0, gesture = null;
-  const pointers = new Map();
-  const draw = () => {
-    const mx = viewport.clientWidth * (scale - 1) / 2;
-    const my = viewport.clientHeight * (scale - 1) / 2;
-    x = Math.max(-mx, Math.min(mx, x));
-    y = Math.max(-my, Math.min(my, y));
-    content.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
-    zoomOutput.textContent = `${db.fa(Math.round(scale * 100))}٪`;
-    document.getElementById('zoomOut').disabled = scale <= 1;
-    document.getElementById('zoomIn').disabled = scale >= 4;
-  };
-  const zoom = delta => { scale = Math.max(1, Math.min(4, scale + delta)); draw(); };
-  document.getElementById('zoomIn').addEventListener('click', () => zoom(.4));
-  document.getElementById('zoomOut').addEventListener('click', () => zoom(-.4));
-  document.getElementById('resetView').addEventListener('click', () => { scale = 1; x = 0; y = 0; draw(); });
-  viewport.addEventListener('keydown', event => {
-    if (['+', '=', '-', '0', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'].includes(event.key)) event.preventDefault();
-    if (event.key === '+' || event.key === '=') zoom(.4);
-    if (event.key === '-') zoom(-.4);
-    if (event.key === '0') { scale = 1; x = 0; y = 0; draw(); }
-    if (event.key === 'ArrowLeft') x -= 24;
-    if (event.key === 'ArrowRight') x += 24;
-    if (event.key === 'ArrowUp') y -= 24;
-    if (event.key === 'ArrowDown') y += 24;
-    draw();
-  });
-  const startGesture = () => {
-    const p = [...pointers.values()];
-    gesture = p.length >= 2 ? { distance: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), scale }
-      : p.length ? { start: p[0], x, y } : null;
-  };
-  viewport.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    viewport.setPointerCapture(event.pointerId);
-    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    startGesture();
-  });
-  viewport.addEventListener('pointermove', event => {
-    if (!pointers.has(event.pointerId) || !gesture) return;
-    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    const p = [...pointers.values()];
-    if (p.length >= 2 && gesture.distance) scale = Math.max(1, Math.min(4, gesture.scale * Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) / gesture.distance));
-    else if (p.length === 1 && gesture.start) { x = gesture.x + p[0].x - gesture.start.x; y = gesture.y + p[0].y - gesture.start.y; }
-    draw();
-  });
-  const endPointer = event => { pointers.delete(event.pointerId); startGesture(); };
-  viewport.addEventListener('pointerup', endPointer);
-  viewport.addEventListener('pointercancel', endPointer);
-  viewport.addEventListener('wheel', event => { if (event.ctrlKey) { event.preventDefault(); zoom(event.deltaY < 0 ? .1 : -.1); } }, { passive: false });
-  addEventListener('resize', draw);
-  draw();
-  if (params.has('q')) { input.value = params.get('q'); renderResults(); }
+  const campus = window.createCampusMap({onSelect:select, onClear:() => resetSearch(false)});
+  if (params.has('q')) {
+    input.value = params.get('q');
+    renderResults();
+    if (matches.length === 1 || db.exact(input.value, matches[0])) select(matches[0]);
+  }
   if (params.has('place') && db.get(params.get('place'))) select(db.get(params.get('place')));
   if (params.get('focus') === 'search') requestAnimationFrame(() => input.focus({ preventScroll: false }));
 })();
